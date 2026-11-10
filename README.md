@@ -13,12 +13,13 @@ Warehouse workers in a grocery distribution center currently use printed orders 
 
 ### Resources (my database tables)
 
-| Resource           | Fields                             |
-| Users              | id, name, username, password, role |
-| Items	             | id, item_name, description, quantity, bin_id |
-| Bin                | Locations	id, aisle, rack, level |
+| Resource           | Fields                                         |
+|--------------------|------------------------------------------------|
+| Users              | id, name, username, password, role             |
+| Items	             | id, item_name, description, quantity, bin_id   |
+| Bin                | Locations	id, aisle, rack, level            |
 | Orders             | id, order_number, assigned_picker_id, status, created_at |
-| Order Lines        | id, order_id, item_id, quantity |
+| Order Lines        | id, order_id, item_id, quantity                |
 
 ### Key feature
 
