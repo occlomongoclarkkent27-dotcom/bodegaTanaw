@@ -5,20 +5,20 @@
 Warehouse workers in a grocery distribution center currently use printed orders when collecting products. This makes the picking process slower because workers need to walk back and forth between different aisles to find items. Stock records can also become inaccurate when inventory deductions are delayed. BodegaTanaw will solve these problems by creating organized pick lists based on bin locations and updating stock only when an order is marked as packed.
 
 ### Roles
-| Role | What they can do |
-|---|---|
+| Role               | What they can do |
+|--------------------|------------------|
 
-| Warehouse Supervisor | Manage items, bin locations, orders, and order lines. Assign orders to pickers and monitor order status and inventory.|
-| Picker | View assigned orders, access sorted pick lists, mark items as picked, and mark orders as packed. Cannot directly edit stock or manage items and bins.|
+|Warehouse Superviso | Manage items, bin locations, orders, and order lines. Assign orders to pickers and monitor order status and inventory.|
+| Picker             | View assigned orders, access sorted pick lists, mark items as picked, and mark orders as packed. Cannot directly edit stock or manage items and bins.|
 
 ### Resources (my database tables)
 
-| Resource | Fields |
-| Users | id, name, username, password, role |
-| Items	| id, item_name, description, quantity, bin_id |
-| Bin | Locations	id, aisle, rack, level |
-| Orders |	id, order_number, assigned_picker_id, status, created_at |
-| Order Lines |	id, order_id, item_id, quantity |
+| Resource           | Fields                             |
+| Users              | id, name, username, password, role |
+| Items	             | id, item_name, description, quantity, bin_id |
+| Bin                | Locations	id, aisle, rack, level |
+| Orders             | id, order_number, assigned_picker_id, status, created_at |
+| Order Lines        | id, order_id, item_id, quantity |
 
 ### Key feature
 
