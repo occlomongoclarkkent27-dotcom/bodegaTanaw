@@ -7,8 +7,8 @@ Warehouse workers in a grocery distribution center currently use printed orders 
 ### Roles
 | Role               | What they can do |
 |--------------------|------------------|
-| <Warehouse Supervisor> | Manage items, bin locations, orders, and order lines. Assign orders to pickers and monitor order status and inventory.|
-|  <Picker>             | View assigned orders, access sorted pick lists, mark items as picked, and mark orders as packed. Cannot directly edit stock or manage items and bins.|
+| Warehouse Supervisor | Manage items, bin locations, orders, and order lines. Assign orders to pickers and monitor order status and inventory.|
+|  Picker             | View assigned orders, access sorted pick lists, mark items as picked, and mark orders as packed. Cannot directly edit stock or manage items and bins.|
 
 
 ### Resources (my database tables)
