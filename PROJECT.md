@@ -1,74 +1,32 @@
-# BodegaTanaw: Warehouse Pick Lists
+BodegaTanaw: Warehouse Pick Lists
 
-**Developer:** Clark Kent Lomongo (BSIT-3C) · **Users:** Warehouse supervisor, Picker  
-**Final pull request deadline:** Friday, December 4
+Developer: Clark Kent Lomongo (BSIT-3C)
 
----
+The problem in my own words
 
-## Problem statement
+Warehouse workers in a grocery distribution center currently use printed orders when collecting items, which makes picking slower because they have to walk back and forth between different aisles. Stock records can also become inaccurate when item quantities are not deducted immediately or are updated late. BodegaTanaw will organize orders into sorted pick lists based on bin locations and update inventory only when an order is marked as packed.
 
-A grocery distributor's warehouse fills store orders by walking the aisles with a printed order. Pickers zigzag across
-the building, and stock counts drift because deductions are posted late.
+Roles
+Role	What they can do
+Warehouse Supervisor	Manage items, bin locations, orders, and order lines. Assign orders to pickers and monitor order status and inventory.
+Picker	View assigned orders, access sorted pick lists, mark picked items, and mark orders as packed. Cannot directly edit inventory or manage items and bins.
+Resources (my database tables)
+Resource	Fields
+Users	id, name, username, password, role
+Items	id, item_name, description, quantity, bin_id
+Bin Locations	id, aisle, rack, level
+Orders	id, order_number, assigned_picker_id, status, created_at
+Order Lines	id, order_id, item_id, quantity
+Key feature
 
-## General objective
+BodegaTanaw generates a pick list for every order and automatically sorts the items according to their bin locations (aisle, rack, and level), helping pickers collect products more efficiently. Stock quantities are deducted only when the picker marks the order as packed. This must be checked in PHP because users could bypass React or send requests directly to the API, so the server must verify the user's role, order assignment, order status, and available stock before updating inventory.
 
-To develop a picking system that shortens walking and keeps stock accurate.
-
-## Core modules (deliver all of them)
-
-- Login for each role (Warehouse supervisor, Picker), with pages and API checks per role
-- Items: full CRUD
-- Bin locations (aisle, rack, level): full CRUD
-- Orders and order lines: full CRUD
-- Key feature: a pick list for each order sorted by bin location, and stock deducted only when the picker marks the order packed
-- Search or filter on the main list, with pagination once records pass 20
-
-**Main CRUD resources (minimum):** Items, Bin locations, Orders and order lines  
-**Key feature beyond CRUD:** A pick list for each order sorted by bin location, and stock deducted only when the picker marks the order packed
-
-## Who can do what
-
-Supervisors manage items, bins and orders and assign orders to pickers. Pickers see only orders assigned to them and
-can't edit stock directly.
-
----
-
-## Requirements for every IT304 system
-
-| Area | Requirement |
-| --- | --- |
-| Stack | React (Vite) frontend + PHP API in `api/` + MySQL in `database.sql`, on the IT304 template |
-| Login and roles | Login with hashed passwords; every PHP endpoint checks the user's role on the server |
-| CRUD | Full create, read, update, delete on at least 3 resources |
-| Key feature | The feature above works and is enforced in PHP, not only in React |
-| Security | Prepared statements only (`?` placeholders), no passwords in the code |
-| Data | `database.sql` creates all tables and sample data, and can be imported twice. Your live site is public: sample data only |
-| Design | Works on a phone and a laptop |
-| Workflow | Work on `dev`; every release goes through a pull request to `main` |
-
-## How to build it: **P**roblems **R**equire **D**ata, **A**PIs, **F**rontends, **T**ests
-
-| Step | Do this | By |
-| --- | --- | --- |
-| 1. Problem | List the pain points above and what your system must guarantee | Nov 11 |
-| 2. Requirements | Write your roles, resources and rules (who can do what) in your README | Nov 11 |
-| 3. Database | `database.sql`: one table per resource, foreign keys, sample data | Nov 18 |
-| 4. API | `api/*.php`: login, roles, CRUD, the key feature | Nov 25 |
-| 5. Frontend | React pages, one per task, phone-friendly | Nov 25 |
-| 6. Test and deploy | Try to break each rule, build, push to `dev`, open a pull request | Dec 4 |
-
-## How you'll be graded (100 points)
-
-Graded on your **live site**, released from `main`, against this file. Full rubric: ask your instructor for the IT304 Final Project Rubric.
-
-| Criterion | Points |
-| --- | --- |
-| Core modules: every module above works | 25 |
-| Key feature: works and is enforced in PHP | 20 |
-| Login and roles: hashed passwords, roles checked in PHP | 15 |
-| Database: `database.sql` with tables, foreign keys, sample data | 10 |
-| Security: prepared statements, no secrets in the code | 10 |
-| Design: usable on a phone and a laptop | 10 |
-| Workflow: steady commits, pull request by Dec 4 | 10 |
-
-AI tools are allowed, but you must be able to explain any part of your code during the demo.
+Rules (who can do what)
+Only the Warehouse Supervisor can create, edit, and delete items and bin locations.
+Only the Warehouse Supervisor can create orders, manage order lines, and assign orders to pickers.
+Pickers can only view and process orders assigned to their own accounts.
+Pickers cannot directly change item quantities or edit inventory records.
+Stock is deducted only when an assigned picker successfully marks an order as packed.
+The PHP API must verify user roles and permissions before allowing any protected action.
+An order cannot be packed if there is insufficient stock for its required items.
+Once an order has been packed, its stock deduction must not be repeated.
