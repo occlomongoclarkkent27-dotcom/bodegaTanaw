@@ -27,18 +27,17 @@ BodegaTanaw generates a pick list for each order and sorts the items according t
 
 ### Rules (who can do what)
 
-- <Only the Warehouse Supervisor can create, edit, and delete items and bin locations.>
+- Only the Warehouse Supervisor can create, edit, and delete items and bin locations.
 
-- <Only the Warehouse Supervisor can create orders, manage order lines, and assign orders to pickers.>
+- Only the Warehouse Supervisor can create orders, manage order lines, and assign orders to pickers.
 
-- <Pickers can only view and process orders assigned to their accounts.>
-- <Pickers cannot directly change item quantities or edit inventory records.>
+- Pickers can only view and process orders assigned to their accounts.
+- Pickers cannot directly change item quantities or edit inventory records.
 
-- <Stock is deducted only when an assigned picker successfully marks an order as packed.>
+- Stock is deducted only when an assigned picker successfully marks an order as packed.
 
-- <The PHP API must check user roles and permissions before allowing protected actions.>
+- The PHP API must check user roles and permissions before allowing protected actions.
 
-- <An order cannot be packed if there is insufficient stock for its required items.>
+- An order cannot be packed if there is insufficient stock for its required items.
 
-- <Stock deductions must not be repeated when an order has already been packed.>
-```
+- Stock deductions must not be repeated when an order has already been packed.
