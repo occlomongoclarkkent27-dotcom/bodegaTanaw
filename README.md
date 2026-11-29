@@ -41,3 +41,12 @@ BodegaTanaw generates a pick list for each order and sorts the items according t
 - An order cannot be packed if there is insufficient stock for its required items.
 
 - Stock deductions must not be repeated when an order has already been packed.
+
+## Activity 3 and 4 implementation
+
+- Database schema and demo records: [`database.sql`](database.sql)
+- Setup and Postman instructions: [`ACTIVITY-3-4-GUIDE.md`](ACTIVITY-3-4-GUIDE.md)
+- PHP API helpers: `api/_db.php`, `api/_auth.php`, `api/_rules.php`
+- API endpoints: `api/auth.php`, `api/users.php`, `api/bins.php`, `api/items.php`, `api/orders.php`, `api/order_lines.php`
+
+Use your own local database name, `clark_bodegatanaw`, in `api/config.local.php`.
