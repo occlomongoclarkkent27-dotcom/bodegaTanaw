@@ -71,10 +71,10 @@ CREATE TABLE order_lines (
 INSERT INTO users (name, username, password_hash, role) VALUES
 ('Warehouse Supervisor', 'admin', '$2y$10$tH1TWZ7BibREzQlywctVf.6RkdZWlo/KYH4l/DQhrLmXL.7Dtp8g2', 'supervisor'),
 ('Clark Picker', '2026-0001', '$2y$10$kZ/lvunPLtH4mKiF.ZN7nOJg7PPAoHSoyEwhYEWbFGjfdHpic1bjK', 'picker'),
-('Alex Picker', '2026-0002', '$2y$10$kZ/lvunPLtH4mKiF.ZN7nOJg7PPAoHSoyEwhYEWbFGjfdHpic1bjK', 'picker'),
-('Jamie Picker', '2026-0003', '$2y$10$kZ/lvunPLtH4mKiF.ZN7nOJg7PPAoHSoyEwhYEWbFGjfdHpic1bjK', 'picker'),
-('Sam Picker', '2026-0004', '$2y$10$kZ/lvunPLtH4mKiF.ZN7nOJg7PPAoHSoyEwhYEWbFGjfdHpic1bjK', 'picker'),
-('Taylor Picker', '2026-0005', '$2y$10$kZ/lvunPLtH4mKiF.ZN7nOJg7PPAoHSoyEwhYEWbFGjfdHpic1bjK', 'picker');
+('Bryan Picker', '2026-0002', '$2y$10$kZ/lvunPLtH4mKiF.ZN7nOJg7PPAoHSoyEwhYEWbFGjfdHpic1bjK', 'picker'),
+('Sharon Picker', '2026-0003', '$2y$10$kZ/lvunPLtH4mKiF.ZN7nOJg7PPAoHSoyEwhYEWbFGjfdHpic1bjK', 'picker'),
+('Aerhon Picker', '2026-0004', '$2y$10$kZ/lvunPLtH4mKiF.ZN7nOJg7PPAoHSoyEwhYEWbFGjfdHpic1bjK', 'picker'),
+('Shaira Picker', '2026-0005', '$2y$10$kZ/lvunPLtH4mKiF.ZN7nOJg7PPAoHSoyEwhYEWbFGjfdHpic1bjK', 'picker');
 
 INSERT INTO bins (aisle, rack, level) VALUES
 ('A','01','01'), ('A','01','02'), ('A','02','01'),
